@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AeroCast · Prediksi Cuaca Cerdas</title>
+    <meta name="description" content="Platform prediksi kondisi cuaca berbasis parameter presipitasi, temperatur, dan kecepatan angin.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-day">
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <div class="web-container">
+        <header class="header">
+            <div class="nav-container">
+                <a href="#home" class="logo-wrapper">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-cloud-bolt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Aero<span>Cast</span></h1>
+                        <p>PREDIKSI CUACA 4 PARAMETER</p>
+                    </div>
+                </a>
+
+                <nav class="nav-menu-wrapper">
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="#home" class="active"><i class="fa-solid fa-house"></i> Beranda</a></li>
+                        <li><a href="#predictor"><i class="fa-solid fa-calculator"></i> Kalkulator Prediksi</a></li>
+                        <li><a href="#parameters"><i class="fa-solid fa-sliders"></i> 4 Parameter Utama</a></li>
+                        <li><a href="#monitoring"><i class="fa-solid fa-city"></i> Monitoring Jabodetabek</a></li>
+                        <li><a href="#radar"><i class="fa-solid fa-satellite"></i> Radar Cuaca</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="unit-toggle" id="unitToggle" title="Ganti Satuan Suhu">
+                        <span class="active">°C</span> / <span>°F</span>
+                    </button>
+                    <button class="theme-toggle" id="themeToggle" title="Ganti Mode Tampilan">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero-section" id="home">
+            <div class="hero-particles" id="heroParticles"></div>
+            
+            <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                <span>METEOROLOGICAL PREDICTION ENGINE</span>
+            </div>
+            
+            <h1 class="hero-title">
+                Sistem Prediksi Kondisi Cuaca Berbasis 4 Parameter Atmosfer
+            </h1>
+            <p class="hero-subtitle">
+                Uji dan simulasikan prediksi cuaca (Hujan, Cerah, Gerimis, Kabut, Salju) secara presisi menggunakan parameter presipitasi, temperatur maksimum, temperatur minimum, dan kecepatan angin.
+            </p>
+
+            <div class="search-bar-wrapper">
+                <div class="search-bar">
+                    <i class="fa-solid fa-location-dot location-icon"></i>
+                    <input type="text" id="citySearchInput" placeholder="Cari wilayah Jabodetabek (misal: Jakarta, Bogor, Depok)..." value="Jakarta Pusat">
+                    <button class="btn-search" id="btnSearch">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Cari Lokasi</span>
+                    </button>
+                </div>
+                <div class="quick-tags">
+                    <span>Pilihan Wilayah:</span>
+                    <button class="tag-btn" data-city="Jakarta Pusat">DKI Jakarta</button>
+                    <button class="tag-btn" data-city="Bogor Kota">Bogor</button>
+                    <button class="tag-btn" data-city="Depok">Depok</button>
+                    <button class="tag-btn" data-city="Tangerang Kota">Tangerang</button>
+                    <button class="tag-btn" data-city="Tangerang Selatan">Tangsel</button>
+                    <button class="tag-btn" data-city="Bekasi Kota">Bekasi</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="prediction-section" id="predictor">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-sliders"></i> PREDICTION SIMULATOR</div>
+                <h2>Input 4 Parameter Indikator Cuaca</h2>
+                <p>Masukkan nilai variabel meteorologi untuk melihat hasil klasifikasi proyeksi cuaca.</p>
+            </div>
+
+            <div class="grid-two-columns">
+                <div class="glass-card param-input-panel">
+                    <div class="card-top-bar">
+                        <div class="card-title">
+                            <i class="fa-solid fa-sliders text-blue"></i>
+                            <span>Variabel Input Model</span>
+                        </div>
+                        <span class="status-chip live"><i class="fa-solid fa-circle"></i> Ready to Predict</span>
+                    </div>
+
+                    <div class="inputs-container">
+                        <div class="input-row">
+                            <div class="input-label-wrap">
+                                <label for="inputPrecip"><i class="fa-solid fa-droplet text-blue"></i> Precipitation (Curah Hujan)</label>
+                                <span class="input-val-badge" id="valPrecipBadge">12.5 mm</span>
+                            </div>
+                            <div class="slider-field-wrap">
+                                <input type="range" id="inputPrecip" min="0" max="60" step="0.5" value="12.5" class="custom-range">
+                                <div class="slider-ticks">
+                                    <span>0 mm (Kering)</span>
+                                    <span>25 mm</span>
+                                    <span>50+ mm (Lebat)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-label-wrap">
+                                <label for="inputTempMax"><i class="fa-solid fa-temperature-arrow-up text-amber"></i> Temp Max (Suhu Maksimum)</label>
+                                <span class="input-val-badge" id="valTempMaxBadge">31.0 °C</span>
+                            </div>
+                            <div class="slider-field-wrap">
+                                <input type="range" id="inputTempMax" min="15" max="42" step="0.5" value="31.0" class="custom-range range-amber">
+                                <div class="slider-ticks">
+                                    <span>15°C</span>
+                                    <span>28°C</span>
+                                    <span>42°C</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-label-wrap">
+                                <label for="inputTempMin"><i class="fa-solid fa-temperature-arrow-down text-cyan"></i> Temp Min (Suhu Minimum)</label>
+                                <span class="input-val-badge" id="valTempMinBadge">24.0 °C</span>
+                            </div>
+                            <div class="slider-field-wrap">
+                                <input type="range" id="inputTempMin" min="5" max="32" step="0.5" value="24.0" class="custom-range range-cyan">
+                                <div class="slider-ticks">
+                                    <span>5°C</span>
+                                    <span>20°C</span>
+                                    <span>32°C</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-label-wrap">
+                                <label for="inputWind"><i class="fa-solid fa-wind text-purple"></i> Wind (Kecepatan Angin)</label>
+                                <span class="input-val-badge" id="valWindBadge">4.8 m/s</span>
+                            </div>
+                            <div class="slider-field-wrap">
+                                <input type="range" id="inputWind" min="0" max="25" step="0.2" value="4.8" class="custom-range range-purple">
+                                <div class="slider-ticks">
+                                    <span>0 m/s (Tenang)</span>
+                                    <span>10 m/s</span>
+                                    <span>20+ m/s (Kencang)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preset-buttons-bar">
+                        <span class="sample-label">Preset Contoh:</span>
+                        <button class="pill-btn active" data-preset="rain">Hujan (Rain)</button>
+                        <button class="pill-btn" data-preset="sun">Cerah (Sun)</button>
+                        <button class="pill-btn" data-preset="drizzle">Gerimis (Drizzle)</button>
+                        <button class="pill-btn" data-preset="fog">Kabut (Fog)</button>
+                    </div>
+
+                    <div class="action-btn-row">
+                        <button class="btn btn-primary btn-block" id="btnRunPrediction">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Jalankan Prediksi Cuaca
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card result-panel" id="resultCard">
+                    <div class="card-top-bar">
+                        <div class="card-title">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Hasil Klasifikasi Cuaca</span>
+                        </div>
+                        <span class="badge-confidence" id="confidenceBadge"><i class="fa-solid fa-bolt"></i> 96.8% Confidence</span>
+                    </div>
+
+                    <div class="result-hero-box">
+                        <div class="weather-result-avatar" id="weatherResultAvatar">
+                            <i class="fa-solid fa-cloud-showers-heavy"></i>
+                        </div>
+                        <div class="weather-result-info">
+                            <span class="weather-target-tag" id="weatherTargetTag">Kategori Output Model</span>
+                            <h3 id="weatherResultTitle">Hujan (Rain)</h3>
+                            <p class="weather-result-subtitle" id="weatherResultSubtitle">Presipitasi tinggi dengan angin sedang</p>
+                        </div>
+                    </div>
+
+                    <div class="metric-meter-container">
+                        <div class="meter-labels">
+                            <span>Tingkat Kepastian Model</span>
+                            <span class="meter-val" id="meterPercent">96.8%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="meterFill" style="width: 96.8%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="prediction-stats-grid">
+                        <div class="stat-mini-card">
+                            <div class="stat-mini-icon text-blue"><i class="fa-solid fa-droplet"></i></div>
+                            <div class="stat-mini-info">
+                                <span class="stat-mini-label">Presipitasi</span>
+                                <strong class="stat-mini-val" id="outPrecip">12.5 mm</strong>
+                            </div>
+                        </div>
+                        <div class="stat-mini-card">
+                            <div class="stat-mini-icon text-amber"><i class="fa-solid fa-temperature-arrow-up"></i></div>
+                            <div class="stat-mini-info">
+                                <span class="stat-mini-label">Rentang Suhu</span>
+                                <strong class="stat-mini-val" id="outTempRange">24.0° - 31.0°C</strong>
+                            </div>
+                        </div>
+                        <div class="stat-mini-card">
+                            <div class="stat-mini-icon text-purple"><i class="fa-solid fa-wind"></i></div>
+                            <div class="stat-mini-info">
+                                <span class="stat-mini-label">Kecepatan Angin</span>
+                                <strong class="stat-mini-val" id="outWind">4.8 m/s (17.3 km/j)</strong>
+                            </div>
+                        </div>
+                        <div class="stat-mini-card">
+                            <div class="stat-mini-icon text-emerald"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="stat-mini-info">
+                                <span class="stat-mini-label">Tingkat Risiko</span>
+                                <strong class="stat-mini-val" id="outRiskLevel">Sedang</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="risk-recommendation-box" id="riskBox">
+                        <div class="risk-header">
+                            <div class="risk-indicator-pill alert-warning" id="riskBadge">
+                                <i class="fa-solid fa-umbrella"></i>
+                                <span>Perlu Persiapan Payung</span>
+                            </div>
+                            <span class="rekom-tag"><i class="fa-solid fa-clipboard-check"></i> Saran Aktivitas</span>
+                        </div>
+                        <p class="rekom-desc" id="rekomDesc">
+                            Parameter menunjukkan peluang hujan signifikan. Disarankan membawa payung atau jas hujan saat bepergian keluar rumah.
+                        </p>
+                        <div class="activity-chips" id="activityChips">
+                            <span class="activity-chip chip-warn"><i class="fa-solid fa-umbrella"></i> Sedia Payung</span>
+                            <span class="activity-chip chip-yes"><i class="fa-solid fa-house"></i> Kegiatan Indoor Aman</span>
+                            <span class="activity-chip chip-warn"><i class="fa-solid fa-car"></i> Jalan Licin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="four-parameters-section" id="parameters">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-circle-nodes"></i> FITUR VARIABEL MODEL</div>
+                <h2>4 Parameter Utama Prediksi Cuaca</h2>
+                <p>Variabel penting yang digunakan model untuk mengklasifikasikan kondisi cuaca harian.</p>
+            </div>
+
+            <div class="param-cards-grid">
+                <div class="param-card">
+                    <div class="param-card-icon icon-blue"><i class="fa-solid fa-cloud-showers-water"></i></div>
+                    <h3>Precipitation</h3>
+                    <span class="param-unit-tag">Satuan: mm (Milimeter)</span>
+                    <p>Akumulasi volume air hujan yang jatuh ke permukaan dalam periode tertentu. Nilai &gt; 5 mm mengindikasikan potensi hujan lebat.</p>
+                </div>
+                <div class="param-card">
+                    <div class="param-card-icon icon-amber"><i class="fa-solid fa-temperature-high"></i></div>
+                    <h3>Temp Max</h3>
+                    <span class="param-unit-tag">Satuan: °C / °F</span>
+                    <p>Suhu puncak harian tertinggi yang dicapai pada siang hari ketika paparan radiasi matahari berada di titik optimum.</p>
+                </div>
+                <div class="param-card">
+                    <div class="param-card-icon icon-cyan"><i class="fa-solid fa-temperature-low"></i></div>
+                    <h3>Temp Min</h3>
+                    <span class="param-unit-tag">Satuan: °C / °F</span>
+                    <p>Suhu terendah harian yang umumnya tercatat menjelang fajar atau saat pendinginan malam hari tanpa sinar matahari.</p>
+                </div>
+                <div class="param-card">
+                    <div class="param-card-icon icon-purple"><i class="fa-solid fa-wind"></i></div>
+                    <h3>Wind Speed</h3>
+                    <span class="param-unit-tag">Satuan: m/s (Meter per Detik)</span>
+                    <p>Laju aliran udara secara horizontal yang mempengaruhi kecepatan penguapan air, disipasi panas, dan pergerakan massa awan.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="forecast-section" id="forecast">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-calendar-day"></i> PRAKIRAAN LOKAL</div>
+                <h2>Kondisi Cuaca Terkini & Prakiraan 24 Jam</h2>
+                <p>Data parameter atmosfer yang diperbarui secara langsung untuk wilayah Jabodetabek.</p>
+            </div>
+
+            <div class="current-weather-hero">
+                <div class="c-weather-main">
+                    <div class="location-badge">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        <span id="currentLocTitle">DKI Jakarta, Indonesia</span>
+                        <span class="time-live" id="liveClock">16:30 WIB</span>
+                    </div>
+                    <div class="temp-display-wrap">
+                        <div class="temp-big" id="currentTempBig">29<span>°C</span></div>
+                        <div class="temp-condition">
+                            <div class="weather-cond-badge"><i class="fa-solid fa-cloud-sun"></i> Cerah Berawan</div>
+                            <p>Rentang Suhu: <strong id="heroTempRange">24°C - 31°C</strong> · Indeks UV: <span class="badge-uv">Sedang (5.2)</span></p>
+                        </div>
+                    </div>
+                    <div class="golden-hour-pill">
+                        <i class="fa-solid fa-sun-plant-wilt"></i>
+                        <span><strong>Waktu Terbaik Outdoor:</strong> 06:30 - 09:15 WIB kondisi sangat bersahabat untuk aktivitas luar.</span>
+                    </div>
+                </div>
+
+                <div class="c-weather-submetrics">
+                    <div class="submetric-card">
+                        <i class="fa-solid fa-droplet text-blue"></i>
+                        <div>
+                            <span class="sub-label">Presipitasi</span>
+                            <strong class="sub-val" id="currentPrecipMetric">1.2 mm</strong>
+                        </div>
+                    </div>
+                    <div class="submetric-card">
+                        <i class="fa-solid fa-wind text-cyan"></i>
+                        <div>
+                            <span class="sub-label">Kecepatan Angin</span>
+                            <strong class="sub-val" id="currentWind">3.8 m/s</strong>
+                        </div>
+                    </div>
+                    <div class="submetric-card">
+                        <i class="fa-solid fa-eye text-emerald"></i>
+                        <div>
+                            <span class="sub-label">Jarak Pandang</span>
+                            <strong class="sub-val" id="currentVisibility">9.5 km</strong>
+                        </div>
+                    </div>
+                    <div class="submetric-card">
+                        <i class="fa-solid fa-compress text-purple"></i>
+                        <div>
+                            <span class="sub-label">Tekanan</span>
+                            <strong class="sub-val" id="currentPressure">1012 hPa</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hourly-forecast-wrapper">
+                <div class="forecast-tabs">
+                    <h3><i class="fa-regular fa-clock"></i> Prakiraan Tiap Jam (24 Jam Ke Depan)</h3>
+                    <div class="tab-pill">
+                        <button class="tab-btn active" data-range="today">Hari Ini</button>
+                        <button class="tab-btn" data-range="tomorrow">Besok</button>
+                    </div>
+                </div>
+
+                <div class="hourly-cards-scroll" id="hourlyList"></div>
+            </div>
+        </section>
+
+        <section class="jabodetabek-section" id="monitoring">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-city"></i> NOWCAST JABODETABEK</div>
+                <h2>Monitoring Cuaca 10 Titik Wilayah Jabodetabek</h2>
+                <p>Status cuaca dan 4 parameter terkini di 10 titik stasiun Jakarta, Bogor, Depok, Tangerang, dan Bekasi.</p>
+            </div>
+
+            <div class="regional-grid" id="regionalGrid"></div>
+        </section>
+
+        <section class="radar-section" id="radar">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-satellite-dish"></i> RADAR & KUALITAS UDARA</div>
+                <h2>Kualitas Udara & Radar Presipitasi</h2>
+                <p>Pantau indeks kualitas udara (AQI), polutan, dan simulasi radar cuaca presipitasi.</p>
+            </div>
+
+            <div class="grid-two-columns">
+                <div class="glass-card aqi-card">
+                    <div class="card-top-bar">
+                        <div class="card-title">
+                            <i class="fa-solid fa-leaf"></i>
+                            <span>Indeks Kualitas Udara (AQI)</span>
+                        </div>
+                        <span class="badge-aqi-good"><i class="fa-solid fa-circle-check"></i> Kategori: Baik</span>
+                    </div>
+
+                    <div class="aqi-main-display">
+                        <div class="aqi-number-circle">
+                            <span class="aqi-val">42</span>
+                            <span class="aqi-unit">US AQI</span>
+                        </div>
+                        <div class="aqi-explanation">
+                            <h4>Kualitas Udara Sehat</h4>
+                            <p>Konsentrasi polutan sangat rendah. Sangat aman untuk berolahraga dan bermain di luar ruangan.</p>
+                        </div>
+                    </div>
+
+                    <div class="pollutant-grid">
+                        <div class="pollutant-pill">
+                            <span class="p-name">PM2.5</span>
+                            <strong class="p-val">10.2 µg/m³</strong>
+                            <div class="p-bar"><div class="p-fill" style="width: 25%;"></div></div>
+                        </div>
+                        <div class="pollutant-pill">
+                            <span class="p-name">PM10</span>
+                            <strong class="p-val">18.4 µg/m³</strong>
+                            <div class="p-bar"><div class="p-fill" style="width: 32%;"></div></div>
+                        </div>
+                        <div class="pollutant-pill">
+                            <span class="p-name">O₃ (Ozon)</span>
+                            <strong class="p-val">24 ppb</strong>
+                            <div class="p-bar"><div class="p-fill" style="width: 20%;"></div></div>
+                        </div>
+                        <div class="pollutant-pill">
+                            <span class="p-name">NO₂</span>
+                            <strong class="p-val">9.1 ppb</strong>
+                            <div class="p-bar"><div class="p-fill" style="width: 15%;"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="solar-cycle-box">
+                        <div class="solar-item">
+                            <i class="fa-solid fa-sun text-amber"></i>
+                            <div>
+                                <span>Terbit Matahari</span>
+                                <strong>05:58 WIB</strong>
+                            </div>
+                        </div>
+                        <div class="solar-item">
+                            <i class="fa-solid fa-moon text-indigo"></i>
+                            <div>
+                                <span>Terbenam Matahari</span>
+                                <strong>18:04 WIB</strong>
+                            </div>
+                        </div>
+                        <div class="solar-item">
+                            <i class="fa-solid fa-shield-virus text-cyan"></i>
+                            <div>
+                                <span>UV Maksimal</span>
+                                <strong>6.8 (Tinggi)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card radar-view-card">
+                    <div class="card-top-bar">
+                        <div class="card-title">
+                            <i class="fa-solid fa-radar"></i>
+                            <span>Simulasi Radar Presipitasi</span>
+                        </div>
+                        <div class="radar-live-chip">
+                            <span class="radar-pulse"></span> LIVE RADAR
+                        </div>
+                    </div>
+
+                    <div class="radar-canvas-container">
+                        <canvas id="radarCanvas" width="600" height="340"></canvas>
+                        
+                        <div class="radar-overlay-info">
+                            <div class="radar-loc-tag"><i class="fa-solid fa-crosshairs"></i> Radius Jangkauan: 80 KM</div>
+                            <div class="radar-legend">
+                                <span>Intensitas:</span>
+                                <span class="leg-box leg-low" title="Gerimis">Ringan</span>
+                                <span class="leg-box leg-med" title="Hujan Sedang">Sedang</span>
+                                <span class="leg-box leg-high" title="Hujan Lebat/Badai">Lebat</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="radar-controls-bar">
+                        <button class="radar-play-btn" id="radarPlayToggle">
+                            <i class="fa-solid fa-pause"></i> <span>Jeda Animasi Radar</span>
+                        </button>
+                        <div class="radar-speed-select">
+                            <span>Frekuensi Sapuan:</span>
+                            <span class="speed-indicator">2.5s / putaran</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="guide-section">
+            <div class="section-header">
+                <div class="section-tag"><i class="fa-solid fa-book-open"></i> PANDUAN PENGGUNAAN</div>
+                <h2>Cara Kerja Prediksi 4 Parameter</h2>
+                <p>4 Langkah mudah memahami alur klasifikasi cuaca.</p>
+            </div>
+
+            <div class="guide-steps-grid">
+                <div class="guide-step-card">
+                    <div class="step-badge">1</div>
+                    <div class="step-icon-box"><i class="fa-solid fa-sliders"></i></div>
+                    <h3>Atur Nilai Indikator</h3>
+                    <p>Geser nilai presipitasi, temperatur maks/min, dan kecepatan angin pada kalkulator.</p>
+                </div>
+                <div class="guide-step-card">
+                    <div class="step-badge">2</div>
+                    <div class="step-icon-box"><i class="fa-solid fa-microchip"></i></div>
+                    <h3>Klasifikasi Model</h3>
+                    <p>Sistem memproses kombinasi 4 fitur cuaca tersebut ke dalam pola klasifikasi kondisi.</p>
+                </div>
+                <div class="guide-step-card">
+                    <div class="step-badge">3</div>
+                    <div class="step-icon-box"><i class="fa-solid fa-chart-column"></i></div>
+                    <h3>Hasil & Probabilitas</h3>
+                    <p>Menampilkan kategori cuaca (Hujan, Cerah, Gerimis, Kabut) beserta skor keyakinan.</p>
+                </div>
+                <div class="guide-step-card">
+                    <div class="step-badge">4</div>
+                    <div class="step-icon-box"><i class="fa-solid fa-shield-heart"></i></div>
+                    <h3>Rekomendasi Nyata</h3>
+                    <p>Dapatkan tips praktis untuk aktivitas harian keluarga berdasarkan kondisi cuaca.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo-wrapper">
+                        <div class="logo-icon"><i class="fa-solid fa-cloud-bolt"></i></div>
+                        <div class="logo-text">
+                            <h2>Aero<span>Cast</span></h2>
+                            <p>PREDIKSI CUACA 4 PARAMETER</p>
+                        </div>
+                    </div>
+                    <p class="footer-about">
+                        Aplikasi prediksi cuaca interaktif berbasis 4 parameter atmosfer (precipitation, temp_max, temp_min, wind) untuk memantau wilayah Jabodetabek.
+                    </p>
+                </div>
+
+                <div class="footer-links-group">
+                    <div class="footer-col">
+                        <h4>Navigasi</h4>
+                        <ul>
+                            <li><a href="#home">Beranda</a></li>
+                            <li><a href="#predictor">Kalkulator Prediksi</a></li>
+                            <li><a href="#parameters">4 Parameter Cuaca</a></li>
+                            <li><a href="#radar">Radar Presipitasi</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Kategori Cuaca</h4>
+                        <ul>
+                            <li><a href="#predictor" onclick="applyPreset('rain')">Hujan (Rain)</a></li>
+                            <li><a href="#predictor" onclick="applyPreset('sun')">Cerah (Sun)</a></li>
+                            <li><a href="#predictor" onclick="applyPreset('drizzle')">Gerimis (Drizzle)</a></li>
+                            <li><a href="#predictor" onclick="applyPreset('fog')">Kabut (Fog)</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Wilayah Pantauan</h4>
+                        <ul>
+                            <li><a href="#forecast" onclick="selectCityNowcast('Jakarta Pusat', 29, 'Cerah Berawan', '1.2 mm', '3.8 m/s')">DKI Jakarta</a></li>
+                            <li><a href="#forecast" onclick="selectCityNowcast('Bogor Kota', 24, 'Hujan Sedang', '15.4 mm', '2.5 m/s')">Bogor</a></li>
+                            <li><a href="#forecast" onclick="selectCityNowcast('Depok', 27, 'Hujan Ringan', '4.2 mm', '3.1 m/s')">Depok</a></li>
+                            <li><a href="#forecast" onclick="selectCityNowcast('Tangerang Kota', 30, 'Cerah Berawan', '0.0 mm', '4.5 m/s')">Tangerang & Tangsel</a></li>
+                            <li><a href="#forecast" onclick="selectCityNowcast('Bekasi Kota', 31, 'Cerah Hangat', '0.0 mm', '4.2 m/s')">Bekasi</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 AeroCast. Hak cipta dilindungi.</p>
+                <div class="footer-socials">
+                    <span class="footer-status-pill"><span class="pulse-dot-green"></span> Sistem Operasional Normal</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
